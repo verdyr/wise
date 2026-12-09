@@ -1,0 +1,37 @@
+{
+  "type": "record",
+  "name": "Event",
+  "namespace": "com.wise.eventstream.avro",
+  "fields": [{
+    "name": "occurrence",
+    "type": {
+      "type": "record",
+      "name": "Occurrence",
+      "fields": [{
+        "name": "enterpriseObject",
+        "type": {
+          "type": "record",
+          "name": "EnterpriseObject",
+          "fields": [{
+            "name": "processingReferences",
+            "type": {
+              "type": "array",
+              "items": {
+                "type": "record",
+                "name": "ProcessingReference",
+                "fields": [
+                  {"name": "id", "type": "string"},
+                  {"name": "type", "type": "string"},
+                  {"name": "reference", "type": "string", "doc": "Absolute URI or IRI; never dereferenced."},
+                  {"name": "contentType", "type": "string"},
+                  {"name": "description", "type": "string"}
+                ]
+              }
+            },
+            "default": []
+          }]
+        }
+      }]
+    }
+  }]
+}
